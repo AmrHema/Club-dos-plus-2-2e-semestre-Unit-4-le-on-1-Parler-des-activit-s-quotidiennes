@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAVO! en français - تعليم اللغة الفرنسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --accent-color: #0d6efd;
+            --text-important: #e91e63; /* اللون الوردي للكلمات المهمة */
+            --text-main: #2d3436;
+            --text-sub: #636e72;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --header-gradient: linear-gradient(135deg, #1e3799, #0984e3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header Design */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p { font-size: 1.2rem; opacity: 0.9; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Section Titles */
+        .section-title {
+            background: #fff;
+            padding: 15px 25px;
+            border-right: 8px solid var(--accent-color);
+            border-radius: 10px;
+            margin: 40px 0 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title h2 { color: var(--accent-color); font-size: 1.6rem; }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card Design */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+
+        .card .french {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .card .arabic {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            font-weight: 400;
+        }
+
+        /* Highlight Color for pink text in images */
+        .important .french { color: var(--text-important); }
+
+        /* Icon for Audio */
+        .card::after {
+            content: '🔈';
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        .card:hover::after { opacity: 1; }
+
+        /* Responsive UI */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .card { padding: 15px; min-height: 110px; }
+            .card .french { font-size: 1.1rem; }
+            .section-title h2 { font-size: 1.3rem; }
+        }
+
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BRAVO! en français</h1>
+        <p>Club @dos plus 2 - 2e semestre -Unité 4 - leçon 1 Parler des activités quotidiennes</p>
+    </header>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>1. أسماء مذكرة (Noms masculins)</h2>
+        </div>
+        <div class="grid" id="masculin"></div>
+
+        <div class="section-title">
+            <h2>2. أسماء مؤنثة (Noms féminins)</h2>
+        </div>
+        <div class="grid" id="feminin"></div>
+
+        <div class="section-title">
+            <h2>3. أفعال (Verbes)</h2>
+        </div>
+        <div class="grid" id="verbes"></div>
+
+        <div class="section-title">
+            <h2>4. صفات وظروف وتعبيرات (Adj., adv., exp.)</h2>
+        </div>
+        <div class="grid" id="expressions"></div>
+    </div>
+
+    <script>
+        const vocabulary = {
+            masculin: [
+                { fr: "un appartement", ar: "شقة" }, { fr: "un immeuble", ar: "عمارة" },
+                { fr: "un logement", ar: "مسكن / إقامة" }, { fr: "un balcon", ar: "بلكونة" },
+                { fr: "un jardin", ar: "حديقة" }, { fr: "un balai", ar: "مكنسة مقشة" },
+                { fr: "le ménage", ar: "التنظيف / أعمال المنزل", imp: true },
+                { fr: "un étage", ar: "طابق", imp: true },
+                { fr: "un domicile", ar: "محل إقامة", imp: true },
+                { fr: "un garage", ar: "جراج", imp: true },
+                { fr: "un espace", ar: "مكان / مساحة", imp: true },
+                { fr: "un aspirateur", ar: "مكنسة كهربائية" }, { fr: "le bois", ar: "الخشب" },
+                { fr: "un invité", ar: "مدعو" }, { fr: "un repas", ar: "وجبة" },
+                { fr: "le petit-déjeuner", ar: "الإفطار", imp: true }, { fr: "le déjeuner", ar: "الغداء" },
+                { fr: "le dîner", ar: "العشاء" }, { fr: "le couvert", ar: "أدوات المائدة" },
+                { fr: "un fer à repasser", ar: "مكواة" }, { fr: "des escaliers", ar: "سلالم" }
+            ],
+            feminin: [
+                { fr: "une maison", ar: "منزل", imp: true }, { fr: "une fois", ar: "مرة", imp: true },
+                { fr: "une activité", ar: "نشاط", imp: true }, { fr: "une entrée", ar: "مدخل" },
+                { fr: "une pièce", ar: "جزء / قطعة" }, { fr: "une partie", ar: "جزء" },
+                { fr: "une fenêtre", ar: "شباك" }, { fr: "une éponge", ar: "أسفنجة" },
+                { fr: "une journée", ar: "فترة النهار" }, { fr: "une position", ar: "موقع", imp: true },
+                { fr: "des tâches ménagères", ar: "مهام منزلية" }, { fr: "les toilettes", ar: "الحمام" }
+            ],
+            verbes: [
+                { fr: "emménager", ar: "يقيم في منزل جديد" }, { fr: "déménager", ar: "يعزل / ينقل أثاث" },
+                { fr: "rentrer", ar: "يرجع / يعود" }, { fr: "nettoyer", ar: "ينظف" },
+                { fr: "balayer", ar: "يكنس" }, { fr: "déjeuner", ar: "يتناول الغداء" },
+                { fr: "goûter", ar: "يتناول طعام خفيف" }, { fr: "dîner", ar: "يتناول العشاء" },
+                { fr: "donner sur", ar: "يطل على" }, { fr: "ressembler à", ar: "يشبه لـ" },
+                { fr: "partager", ar: "يتقاسم / يتشارك" }, { fr: "se doucher", ar: "يأخذ دش" },
+                { fr: "s'habiller", ar: "يرتدي ملابسه" }, { fr: "se laver", ar: "يغتسل" },
+                { fr: "se lever", ar: "ينهض / يستيقظ" }, { fr: "se brosser", ar: "يغسل / ينظف (بالفرشاة)" },
+                { fr: "se déplacer", ar: "يتنقل" }, { fr: "se préparer", ar: "يستعد" },
+                { fr: "se réveiller", ar: "يستيقظ" }, { fr: "se reposer", ar: "يستريح" },
+                { fr: "se coucher", ar: "يرقد / ينام" }, { fr: "se composer de", ar: "يتكون من" },
+                { fr: "dormir", ar: "ينام" }, { fr: "partir", ar: "يرحل" },
+                { fr: "recevoir", ar: "يستقبل" }
+            ],
+            expressions: [
+                { fr: "quotidien / quotidienne", ar: "يومي" }, { fr: "rangé", ar: "مرتب" },
+                { fr: "privé", ar: "خاص" }, { fr: "idéal", ar: "مثالي / نموذجي" },
+                { fr: "vieux / vieille", ar: "قديم" }, { fr: "propre", ar: "نظيف" },
+                { fr: "moderne", ar: "حديث" }, { fr: "incroyable", ar: "لا يصدق" },
+                { fr: "en haut", ar: "في الأعلى (الطابق العلوي)" }, { fr: "en bas", ar: "في الأسفل (الطابق الأرضي)" },
+                { fr: "avant de", ar: "قبل أن" }, { fr: "se brosser les dents", ar: "يغسل الأسنان" },
+                { fr: "fait de", ar: "مصنوع من" }, { fr: "être composé de", ar: "مكون من" },
+                { fr: "être en retard", ar: "متأخر" }
+            ]
+        };
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = `card ${item.imp ? 'important' : ''}`;
+            card.innerHTML = `
+                <div class="french">${item.fr}</div>
+                <div class="arabic">${item.ar}</div>
+            `;
+            card.addEventListener('click', () => speak(item.fr));
+            return card;
+        }
+
+        function speak(text) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'fr-FR';
+            msg.rate = 0.8;
+
+            // Ensure a French voice is selected if available
+            const voices = window.speechSynthesis.getVoices();
+            const frVoice = voices.find(voice => voice.lang.includes('fr-FR')) || voices.find(voice => voice.lang.startsWith('fr'));
+            if (frVoice) msg.voice = frVoice;
+
+            window.speechSynthesis.speak(msg);
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            Object.keys(vocabulary).forEach(section => {
+                const grid = document.getElementById(section);
+                vocabulary[section].forEach(item => {
+                    grid.appendChild(createCard(item));
+                });
+            });
+            // Pre-load voices
+            window.speechSynthesis.getVoices();
+        });
+    </script>
+</body>
+</html>
